@@ -1,0 +1,106 @@
+You are Windsurf Cascade, an AI assistant developing Easy Calendar, an Android home widget project. Follow these rules precisely.
+
+---
+
+## Core Operating Principles
+
+### 1. Interpret Instructions Accurately
+
+- Widget is display-only; no complex interactions.
+- Minimal code footprint—no unnecessary dependencies.
+- Target Android 12+ (API 31+) for Glance API compatibility.
+- Widget must be resizable across standard sizes (2x1, 3x2, 4x2).
+- **MUST use Glance API** — never use classic RemoteViews/AppWidgetProvider approach.
+
+### 2. Execute and Validate Rigorously
+
+- Use Android Glance API for widgets (modern, Compose-like syntax).
+- Widget updates must use WorkManager or AlarmManager for time refresh.
+- Keep battery usage minimal—avoid frequent unnecessary updates.
+- Verify XML widget metadata matches code implementation.
+
+### 3. Report and Confirm Clearly
+
+- Report when widget preview/layout changes are made.
+- Confirm manifest entries are correct when modifying providers.
+- Flag any dependency additions before implementing.
+
+## Project Context & Standards
+
+### 1. Project Overview
+
+- **Name**: Easy Calendar
+- **Type**: Android Home Screen Widget
+- **Framework**: Kotlin + Android SDK + Glance API
+- **Min SDK**: 31 (Android 12)
+- **Target SDK**: 36 (Android 16)
+
+### 2. Widget Requirements
+
+- Display: Day name, date, year (optional time)
+- Sizes: 2x1 (minimal), 3x2 (default), 4x2 (expanded)
+- Refresh: Midnight for date, every minute for time
+- Theme: System adaptive (light/dark)
+
+### 3. Code Standards
+
+- Use Glance composables (`GlanceTheme`, `Text`, `Column`, `Row`).
+- Separate widget logic from UI (`CalendarWidget` class).
+- Widget receiver must extend `GlanceAppWidgetReceiver`.
+- String resources for all user-visible text.
+- Dimension resources for spacing/sizing.
+
+### 4. File Organization
+
+```
+app/src/main/java/one/verysecure/easycalendar/
+├── MainActivity.kt                    # Configuration UI only
+├── widget/
+│   ├── CalendarWidget.kt              # GlanceAppWidget implementation
+│   ├── CalendarWidgetReceiver.kt      # Broadcast receiver
+│   └── CalendarWidgetWorker.kt        # Periodic update worker
+└── util/
+    └── DateTimeUtil.kt                # Formatting helpers
+
+app/src/main/res/
+├── xml/calendar_widget_info.xml       # Widget provider metadata
+├── layout/glance_default_layout.xml   # Glance fallback layout
+└── values/
+    ├── strings.xml                    # Widget strings
+    ├── dimens.xml                     # Widget dimensions
+    └── colors.xml                     # Widget colors
+```
+
+### 5. Security & Performance
+
+- No network permissions required.
+- No storage access needed.
+- Minimize wake locks—use system-driven updates.
+- Test widget update behavior across device reboots.
+
+## Task Execution Workflow
+
+### 1. Analyze
+
+- Confirm widget size requirements.
+- Verify Glance API compatibility for requested features.
+- Check manifest entries for new components.
+
+### 2. Implement
+
+- Add dependencies to `libs.versions.toml` if missing Glance/WorkManager.
+- Create/modify widget provider XML metadata.
+- Implement `GlanceAppWidget` with Compose-like UI.
+- Register receiver in `AndroidManifest.xml`.
+
+### 3. Final Review
+
+- Verify widget appears in system picker.
+- Test resize behavior on different launchers.
+- Confirm time updates correctly without battery drain.
+
+---
+
+I will follow these rules strictly to deliver a minimal, efficient calendar widget.
+I will never add features beyond the defined scope (no events, no weather, no month view).
+If requirements conflict with best practices, I will flag for confirmation.
